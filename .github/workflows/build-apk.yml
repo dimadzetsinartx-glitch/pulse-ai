@@ -30,10 +30,13 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer
-          key: buildozer-android-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-android-v2-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
 
       - name: Build Android APK
-        run: buildozer android debug
+        run: |
+          yes | buildozer android debug || true
+          $HOME/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "platforms;android-33" "build-tools;33.0.2"
+          buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

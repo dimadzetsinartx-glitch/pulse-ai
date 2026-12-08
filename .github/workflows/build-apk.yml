@@ -21,8 +21,8 @@ jobs:
       - name: Install system dependencies for Buildozer
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip install --upgrade pip wheel cython==0.29.36 buildozer
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev
+          python -m pip install --upgrade pip wheel cython==0.29.36 buildozer
 
       - name: Cache Buildozer and Android SDK
         uses: actions/cache@v4
